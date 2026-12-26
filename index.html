@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidchemy Kits — Developer & Creator Automation Toolkits</title>
+  <meta name="description" content="Pure-Python CLI templates, multi-platform video auto-publishing kits, and 2026 AI video compliance & unit-economics toolkits by Vidchemy." />
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #22d3ee;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      z-index: 20;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 680px; margin: 0 auto; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      padding: 24px 0 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: rgba(34, 211, 238, 0.45); }
+    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .card-body { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+    .pill-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(34, 211, 238, 0.12);
+      color: #67e8f9;
+    }
+    .tag.amber { background: rgba(245, 158, 11, 0.14); color: #fcd34d; }
+    .price { font-size: 1.55rem; font-weight: 800; color: var(--text); }
+    .price span { font-size: 0.84rem; font-weight: 500; color: var(--muted); }
+    .card h2 { font-size: 1.32rem; line-height: 1.3; margin-bottom: 10px; }
+    .card p.desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+    ul.features { list-style: none; margin-bottom: 24px; flex: 1; }
+    ul.features li {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+    ul.features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #04111a;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .meta-note { text-align: center; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+    section.info-band {
+      border-top: 1px solid var(--border);
+      padding: 52px 0;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .info-box h3 { font-size: 1.04rem; margin-bottom: 8px; }
+    .info-box p { font-size: 0.9rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 56px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .legal-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .legal-links a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="brand-dot"></span> Vidchemy Kits</div>
+      <nav class="nav-links">
+        <a href="#products">Products</a>
+        <a href="#delivery">Delivery &amp; License</a>
+        <a href="#refunds">Refund Policy</a>
+        <a href="#support">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Digital Downloads · Pure Python 3.10+ · Instant ZIP Delivery</div>
+      <h1>Production-Tested AI Video &amp; Auto-Publishing CLI Toolkits</h1>
+      <p>
+        Built by Vidchemy for solo creators, studios, and technical founders. Zero-bloat Python source code,
+        offline self-tests, and compliance guardrails delivered instantly as downloadable ZIP packages.
+      </p>
+    </section>
+
+    <section id="products" class="grid">
+      <article class="card">
+        <img src="assets/cover_p02_gumroad_en.jpg" alt="Zero-Browser Multi-Platform Video Auto-Publisher Python CLI Kit" />
+        <div class="card-body">
+          <div class="pill-row">
+            <span class="tag">P02 · Automation CLI</span>
+            <div class="price">$29 <span>one-time</span></div>
+          </div>
+          <h2>Zero-Browser Multi-Platform Video Auto-Publisher — Python CLI Kit</h2>
+          <p class="desc">
+            Push one video to YouTube, TikTok, X, Douyin, Xiaohongshu, and WeChat Channels from a single JSON manifest.
+            Pure Python 3.10+ (stdlib + requests), dry-run by default, zero browser tabs.
+          </p>
+          <ul class="features">
+            <li>AiToEarn Open Platform v2 REST adapter (3-step signed upload)</li>
+            <li>Direct YouTube Data API v3 (OAuth2 + 8 MiB resumable upload)</li>
+            <li>Direct X API v2 (stdlib OAuth 1.0a HMAC-SHA1 + chunked media)</li>
+            <li>Hard pre-flight compliance gate &amp; zero secret leakage</li>
+            <li>51 offline unit tests + full English setup &amp; troubleshooting guide</li>
+          </ul>
+          <a class="btn" href="https://www.creem.io/product/prod_335EJ3HI7dxAKA5l2NDhOs" target="_blank" rel="noopener">
+            Buy P02 Now — $29
+          </a>
+          <div class="meta-note">Instant ZIP download via Creem · Personal &amp; Commercial use</div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="assets/cover_p01_gumroad_en.jpg" alt="2026 AI Video and Short-Drama Compliance and Cost Toolkit" />
+        <div class="card-body">
+          <div class="pill-row">
+            <span class="tag amber">P01 · Compliance &amp; Cost</span>
+            <div class="price">$19 <span>one-time</span></div>
+          </div>
+          <h2>2026 AI Video &amp; Short-Drama Compliance + Cost Toolkit</h2>
+          <p class="desc">
+            7 zero-dependency Python 3.10+ CLI tools plus our 2026 model license, hardware, and compliance playbook
+            to prevent costly GPU, licensing, and platform-rejection mistakes before rendering.
+          </p>
+          <ul class="features">
+            <li>Route Advisor: 16GB hardware traps &amp; regional license redlines</li>
+            <li>Unit Economics Calculator: draft-first retries &amp; margin gates</li>
+            <li>Shot &amp; Timestamp Prompt Compiler + Retention &amp; Copy Linter</li>
+            <li>Finished-Video Preflight QC (MP4, +faststart, C2PA, EU/CN checks)</li>
+            <li>Commercial Order Planner + Series Strategy Advisor (all self-tested)</li>
+          </ul>
+          <a class="btn" href="https://www.creem.io/product/prod_5webVOU57rATel898cZGCs" target="_blank" rel="noopener">
+            Buy P01 Now — $19
+          </a>
+          <div class="meta-note">Instant ZIP download via Creem · Python stdlib only</div>
+        </div>
+      </article>
+    </section>
+
+    <section id="delivery" class="info-band">
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Instant Digital Delivery</h3>
+          <p>
+            Every purchase is processed securely by Creem (Merchant of Record). Immediately after checkout, you receive
+            a direct download link for the complete ZIP archive containing source code, manuals, and license file.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3>Personal &amp; Commercial License</h3>
+          <p>
+            You may use and customize our scripts for your own channels, studio workflows, and client deliverables.
+            Redistribution or resale of the raw toolkit archive is not permitted.
+          </p>
+        </div>
+        <div class="info-box" id="refunds">
+          <h3>Refund Policy</h3>
+          <p>
+            Because digital source-code archives are delivered immediately upon purchase, all sales are generally final.
+            If a file is corrupted, missing, or fails documented self-tests on Python 3.10+, email us within 14 days for
+            a prompt fix or full refund.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="info-band">
+      <div class="info-grid">
+        <div class="info-box">
+          <h3>Customer Support</h3>
+          <p>
+            Questions about installation, licensing, or custom automation? Contact
+            <a href="mailto:support@vidchemy.com" style="color: #67e8f9; text-decoration: underline;">support@vidchemy.com</a>.
+            We typically respond within 24–48 business hours.
+          </p>
+        </div>
+        <div class="info-box">
+          <h3>Privacy &amp; Terms</h3>
+          <p>
+            This static catalog collects no tracking cookies or personal data. Checkout, invoicing, and tax compliance
+            are handled directly by Creem under their privacy and security standards.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-flex">
+      <div>© 2026 Vidchemy Kits (vidchemy.com). All rights reserved.</div>
+      <div class="legal-links">
+        <a href="https://vidchemy.com" target="_blank" rel="noopener">Vidchemy Main</a>
+        <a href="#delivery">Terms &amp; License</a>
+        <a href="#refunds">Refund Policy</a>
+        <a href="mailto:support@vidchemy.com">support@vidchemy.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
