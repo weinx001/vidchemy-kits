@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kits.vidchemy.com/sitemap.xml

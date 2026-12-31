@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Browser-Local Shopify, Etsy &amp; Stripe Payout Reconciler | Vidchemy Reconcile</title>
+  <meta name="description" content="100% browser-local e-commerce payout reconciler. Drop Shopify, Etsy, or Stripe CSVs to catch missing bank deposits (+/- $0.01) and export balanced QuickBooks Online &amp; Xero journal CSVs without paying $47-$179/mo." />
+  <link rel="canonical" href="https://kits.vidchemy.com/reconcile/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Vidchemy Reconcile",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Client-Side)",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Browser-local Shopify, Etsy, and Stripe payout reconciliation tool that flags bank deposit discrepancies over $0.01 and generates penny-balanced QuickBooks Online and Xero journal CSVs."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162033;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #22d3ee;
+      --amber: #f59e0b;
+      --red: #f87171;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top center, #111c33 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 30;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); align-items: center; }
+    .nav-links a:hover { color: var(--text); }
+    .pill-cta {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #04111a !important;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    .hero { padding: 44px 0 28px; text-align: center; }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.85rem); line-height: 1.15; letter-spacing: -0.03em; max-width: 860px; margin: 0 auto 12px; }
+    .hero p { color: var(--muted); font-size: 1.02rem; max-width: 720px; margin: 0 auto; }
+
+    .workspace {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 22px 0 36px;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-group { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .demo-label { font-size: 0.82rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      font-weight: 600;
+      transition: opacity 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+    }
+    button:active { transform: translateY(1px); }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      font-size: 0.85rem;
+    }
+    .btn-ghost:hover { border-color: var(--accent-2); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0ea5e9);
+      color: #04111a;
+      padding: 11px 20px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #1f1300;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .drop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .drop-box {
+      background: #09101f;
+      border: 1.5px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drop-box.dragover { border-color: var(--accent); background: rgba(16, 185, 129, 0.06); }
+    .drop-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .drop-title { font-weight: 700; font-size: 0.95rem; }
+    .drop-sub { font-size: 0.8rem; color: var(--muted); }
+    .file-label {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 7px;
+      background: rgba(34, 211, 238, 0.14);
+      color: #67e8f9;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .file-label input { display: none; }
+    textarea.csv-input {
+      width: 100%;
+      height: 112px;
+      background: #060a14;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      padding: 10px;
+      resize: vertical;
+    }
+    .run-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .error-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #fecaca;
+      font-size: 0.88rem;
+    }
+
+    #resultsArea { display: none; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--border); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi.alert { border-color: rgba(248, 113, 113, 0.55); background: rgba(69, 10, 10, 0.35); }
+    .kpi.good { border-color: rgba(16, 185, 129, 0.45); }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; font-family: var(--mono); }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 12px;
+    }
+    .section-head h2 { font-size: 1.12rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: #09101f; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.12); white-space: nowrap; }
+    th { background: #10192e; color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    td.num, th.num { text-align: right; font-family: var(--mono); }
+    .badge-status {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+    .st-MATCHED { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .st-SHORT_PAID_ANOMALY { background: rgba(248, 113, 113, 0.2); color: #fca5a5; }
+    .st-IN_TRANSIT, .st-PENDING_BANK { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .st-NEGATIVE_CLAWBACK { background: rgba(167, 139, 250, 0.2); color: #ddd6fe; }
+
+    .journal-box {
+      margin-top: 26px;
+      background: #0a1224;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tab-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .tab-btn.active { background: rgba(34, 211, 238, 0.18); color: #67e8f9; border-color: rgba(34, 211, 238, 0.55); }
+    .balance-chip {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .pro-banner {
+      margin-top: 16px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .pro-banner h3 { font-size: 1rem; margin-bottom: 4px; }
+    .pro-banner p { font-size: 0.86rem; color: #cbd5e1; max-width: 640px; }
+
+    .seo-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 26px 0 48px;
+    }
+    .seo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .seo-card:hover { border-color: var(--accent-2); }
+    .seo-card h3 { font-size: 0.95rem; margin-bottom: 6px; color: #67e8f9; }
+    .seo-card p { font-size: 0.82rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../"><span class="brand-dot"></span> Vidchemy Reconcile</a>
+      <nav class="nav-links">
+        <a href="./free-a2x-alternative.html">A2X Alternative</a>
+        <a href="./shopify-payout-to-quickbooks.html">Shopify → QBO</a>
+        <a href="./etsy-statement-to-xero.html">Etsy → Xero</a>
+        <a href="../#products">All Kits</a>
+        <a class="pill-cta" href="https://www.creem.io/product/prod_bFEeE3VbS75DXEG1nMlD7" target="_blank" rel="noopener">Get Pro Kit ($39)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="trust-pill">🔒 100% Browser-Local · Your Financial CSVs Never Leave Your Device</div>
+      <h1>Reconcile Shopify, Etsy &amp; Stripe Payouts in 3 Seconds — Free in Your Browser</h1>
+      <p>
+        Drop your channel payout CSV and bank statement below. Instantly split net deposits into Gross Sales, Refunds,
+        Fees &amp; Reserves, catch missing pennies (&gt; $0.01), and preview penny-balanced QuickBooks Online &amp; Xero
+        journals — no $47–$179/mo SaaS connector required.
+      </p>
+    </section>
+
+    <section class="workspace">
+      <div class="toolbar">
+        <div class="demo-group">
+          <span class="demo-label">Instant Demo:</span>
+          <button class="btn-ghost" id="btnDemoMulti">Load Shopify + Etsy + Stripe Demo</button>
+          <button class="btn-ghost" id="btnDemoShopify">Load Shopify Anomaly Demo</button>
+          <button class="btn-ghost" id="btnClear">Clear</button>
+        </div>
+        <div style="font-size:0.8rem;color:#6ee7b7;">Exact Integer-Cent Math · Zero Float Drift</div>
+      </div>
+
+      <div class="drop-grid">
+        <div class="drop-box" id="payoutDrop">
+          <div class="drop-head">
+            <div>
+              <div class="drop-title">1. Channel Payouts CSV (Required)</div>
+              <div class="drop-sub">Shopify Payouts, Etsy Statements, Stripe Exports, or custom CSV</div>
+            </div>
+            <label class="file-label">Upload CSV<input type="file" id="payoutFile" accept=".csv,text/csv" /></label>
+          </div>
+          <textarea class="csv-input" id="payoutText" placeholder="Drop a .csv file here or paste CSV text..."></textarea>
+        </div>
+
+        <div class="drop-box" id="bankDrop">
+          <div class="drop-head">
+            <div>
+              <div class="drop-title">2. Bank Deposits CSV (Optional)</div>
+              <div class="drop-sub">Matches payout_id vs deposit_amount to flag missing/short deposits</div>
+            </div>
+            <label class="file-label">Upload CSV<input type="file" id="bankFile" accept=".csv,text/csv" /></label>
+          </div>
+          <textarea class="csv-input" id="bankText" placeholder="payout_id,deposit_amount&#10;SHP-2026-001,3214.31"></textarea>
+        </div>
+      </div>
+
+      <div class="run-row">
+        <div style="font-size:0.82rem;color:var(--muted);">
+          Tolerance gate: <strong>±$0.01</strong> · All calculations run locally in JavaScript.
+        </div>
+        <button class="btn-primary" id="btnRun">Reconcile Payouts Now →</button>
+      </div>
+      <div class="error-banner" id="errorBanner"></div>
+
+      <div id="resultsArea">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="section-head">
+          <h2>Payout-by-Payout Audit &amp; Anomaly Flags</h2>
+          <button class="btn-ghost" id="btnDownloadAudit">↓ Download Free Audit CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Channel</th>
+                <th>Payout ID</th>
+                <th>Date</th>
+                <th class="num">Gross</th>
+                <th class="num">Refunds</th>
+                <th class="num">Fees</th>
+                <th class="num">Expected Net</th>
+                <th class="num">Bank Actual</th>
+                <th class="num">Variance</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="auditBody"></tbody>
+          </table>
+        </div>
+
+        <div class="journal-box">
+          <div class="section-head" style="margin-top:0;">
+            <div class="tabs">
+              <button class="tab-btn active" id="tabQbo">QuickBooks Online (QBO) CSV</button>
+              <button class="tab-btn" id="tabXero">Xero Manual Journal CSV</button>
+              <span class="balance-chip" id="balanceChip">✓ BALANCED</span>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" id="btnDownloadJournal">↓ Export Journal CSV</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Journal No</th>
+                  <th>Date</th>
+                  <th>Account Name</th>
+                  <th class="num">Debit</th>
+                  <th class="num">Credit</th>
+                  <th>Memo</th>
+                </tr>
+              </thead>
+              <tbody id="journalBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pro-banner">
+            <div>
+              <h3>Stop Paying $47–$179/mo for A2X or LinkMyBooks</h3>
+              <p>
+                Need unlimited batch CLI automation, accountant review gates, custom chart-of-accounts mapping, and
+                full offline Python source code? Grab the complete <strong>P04 Pro Kit ($39 one-time)</strong> — zero
+                subscriptions forever.
+              </p>
+            </div>
+            <a class="btn-amber" href="https://www.creem.io/product/prod_bFEeE3VbS75DXEG1nMlD7" target="_blank" rel="noopener">
+              Buy P04 Pro Kit — $39 One-Time →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="font-size:1.15rem;margin-bottom:6px;">Channel-Specific Reconciliation Guides</h2>
+      <p style="font-size:0.9rem;color:var(--muted);">Step-by-step free workflows for each e-commerce platform:</p>
+      <div class="seo-links">
+        <a class="seo-card" href="./shopify-payout-to-quickbooks.html">
+          <h3>Shopify Payout CSV → QuickBooks Online</h3>
+          <p>Split Shopify Payments charges, refunds, and processing fees into balanced QBO journal entries.</p>
+        </a>
+        <a class="seo-card" href="./etsy-statement-to-xero.html">
+          <h3>Etsy Monthly Statement → Xero CSV</h3>
+          <p>Untangle Etsy transaction fees, listing fees, and rolling reserve holdbacks without manual Excel errors.</p>
+        </a>
+        <a class="seo-card" href="./stripe-bank-reconciliation.html">
+          <h3>Stripe Payout Bank Reconciliation</h3>
+          <p>Match Stripe automatic payouts against bank deposits to the exact cent and flag missing settlements.</p>
+        </a>
+        <a class="seo-card" href="./free-a2x-alternative.html">
+          <h3>Free A2X &amp; LinkMyBooks Alternative</h3>
+          <p>Why low-to-mid volume sellers switch to browser-local reconciliation to save $560–$2,100/year.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026–2027 Vidchemy Kits (kits.vidchemy.com) · 100% Client-Side Processing</div>
+    <div>Support: <a href="mailto:support@vidchemy.com" style="color:#67e8f9;text-decoration:underline;">support@vidchemy.com</a></div>
+  </footer>
+
+  <script src="./engine.js"></script>
+  <script>
+    (function () {
+      const VR = window.VidchemyReconcile;
+      const payoutText = document.getElementById("payoutText");
+      const bankText = document.getElementById("bankText");
+      const errorBanner = document.getElementById("errorBanner");
+      const resultsArea = document.getElementById("resultsArea");
+      const kpiGrid = document.getElementById("kpiGrid");
+      const auditBody = document.getElementById("auditBody");
+      const journalBody = document.getElementById("journalBody");
+      const balanceChip = document.getElementById("balanceChip");
+      const tabQbo = document.getElementById("tabQbo");
+      const tabXero = document.getElementById("tabXero");
+
+      let lastRun = null;
+      let activeFormat = "qbo";
+
+      function showError(msg) {
+        errorBanner.textContent = msg;
+        errorBanner.style.display = "block";
+      }
+      function clearError() {
+        errorBanner.style.display = "none";
+      }
+
+      function bindDrop(boxId, inputId, targetTextarea) {
+        const box = document.getElementById(boxId);
+        const inp = document.getElementById(inputId);
+        function readFile(file) {
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            targetTextarea.value = e.target.result || "";
+            runReconcile();
+          };
+          reader.readAsText(file);
+        }
+        inp.addEventListener("change", function () { readFile(inp.files[0]); });
+        box.addEventListener("dragover", function (e) { e.preventDefault(); box.classList.add("dragover"); });
+        box.addEventListener("dragleave", function () { box.classList.remove("dragover"); });
+        box.addEventListener("drop", function (e) {
+          e.preventDefault();
+          box.classList.remove("dragover");
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]);
+        });
+      }
+
+      function downloadFile(filename, content) {
+        const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function renderJournal() {
+        if (!lastRun) return;
+        const j = lastRun.journal;
+        balanceChip.textContent = j.balanced
+          ? "✓ BALANCED (" + VR.formatMoney(j.totalDebitsCents) + " Dr = Cr)"
+          : "⚠ UNBALANCED";
+        journalBody.innerHTML = j.lines
+          .map(function (l) {
+            return (
+              "<tr>" +
+              "<td>" + l.journalNo + "</td>" +
+              "<td>" + l.date + "</td>" +
+              "<td>" + l.account + "</td>" +
+              "<td class='num'>" + (l.debitCents ? VR.formatMoney(l.debitCents) : "—") + "</td>" +
+              "<td class='num'>" + (l.creditCents ? VR.formatMoney(l.creditCents) : "—") + "</td>" +
+              "<td style='color:#94a3b8'>" + l.memo + "</td>" +
+              "</tr>"
+            );
+          })
+          .join("");
+      }
+
+      function runReconcile() {
+        clearError();
+        try {
+          const out = VR.reconcile(payoutText.value, bankText.value);
+          lastRun = out;
+          const t = out.totals;
+          const hasAnomaly = t.anomalyCount > 0;
+          kpiGrid.innerHTML =
+            "<div class='kpi'><div class='kpi-label'>Gross Sales (" + t.count + " payouts)</div><div class='kpi-val'>" + VR.formatMoney(t.grossCents) + "</div><div class='kpi-sub'>Refunds: -" + VR.formatMoney(t.refundsCents) + " · Fees: -" + VR.formatMoney(t.feesCents) + "</div></div>" +
+            "<div class='kpi good'><div class='kpi-label'>Expected Net Settlement</div><div class='kpi-val' style='color:#6ee7b7'>" + VR.formatMoney(t.expectedNetCents) + "</div><div class='kpi-sub'>Matched: " + t.matchedCount + " · In Transit: " + t.inTransitCount + "</div></div>" +
+            "<div class='kpi " + (hasAnomaly ? "alert" : "good") + "'><div class='kpi-label'>Bank Discrepancies (&gt; $0.01)</div><div class='kpi-val' style='color:" + (hasAnomaly ? "#fca5a5" : "#6ee7b7") + "'>" + t.anomalyCount + " Flagged</div><div class='kpi-sub'>Net Anomaly Diff: " + VR.formatMoney(t.varianceCents, true) + "</div></div>" +
+            "<div class='kpi'><div class='kpi-label'>Double-Entry Journal</div><div class='kpi-val' style='color:#67e8f9'>" + out.journal.lines.length + " Lines</div><div class='kpi-sub'>" + (out.journal.balanced ? "Debits == Credits verified" : "Check entries") + "</div></div>";
+
+          auditBody.innerHTML = out.results
+            .map(function (r) {
+              return (
+                "<tr>" +
+                "<td style='text-transform:uppercase;font-weight:700;color:#67e8f9'>" + r.channel + "</td>" +
+                "<td style='font-family:var(--mono)'>" + r.payoutId + "</td>" +
+                "<td>" + r.payoutDate + "</td>" +
+                "<td class='num'>" + VR.formatMoney(r.grossCents) + "</td>" +
+                "<td class='num'>" + VR.formatMoney(r.refundsCents) + "</td>" +
+                "<td class='num'>" + VR.formatMoney(r.feesCents) + "</td>" +
+                "<td class='num' style='font-weight:700'>" + VR.formatMoney(r.expectedNetCents) + "</td>" +
+                "<td class='num'>" + (r.bankCents !== null ? VR.formatMoney(r.bankCents) : "—") + "</td>" +
+                "<td class='num' style='color:" + (r.status === "SHORT_PAID_ANOMALY" ? "#fca5a5" : "#94a3b8") + "'>" + (r.bankCents !== null ? VR.formatMoney(r.varianceCents, true) : "—") + "</td>" +
+                "<td><span class='badge-status st-" + r.status + "' title='" + r.note.replace(/'/g, "") + "'>" + r.status.replace(/_/g, " ") + "</span></td>" +
+                "</tr>"
+              );
+            })
+            .join("");
+
+          renderJournal();
+          resultsArea.style.display = "block";
+        } catch (err) {
+          showError(err && err.message ? err.message : String(err));
+        }
+      }
+
+      bindDrop("payoutDrop", "payoutFile", payoutText);
+      bindDrop("bankDrop", "bankFile", bankText);
+
+      document.getElementById("btnRun").addEventListener("click", runReconcile);
+      document.getElementById("btnDemoMulti").addEventListener("click", function () {
+        payoutText.value = VR.DEMOS.multichannel.payouts;
+        bankText.value = VR.DEMOS.multichannel.bank;
+        runReconcile();
+      });
+      document.getElementById("btnDemoShopify").addEventListener("click", function () {
+        payoutText.value = VR.DEMOS.shopify.payouts;
+        bankText.value = VR.DEMOS.shopify.bank;
+        runReconcile();
+      });
+      document.getElementById("btnClear").addEventListener("click", function () {
+        payoutText.value = "";
+        bankText.value = "";
+        resultsArea.style.display = "none";
+        clearError();
+      });
+
+      tabQbo.addEventListener("click", function () {
+        activeFormat = "qbo";
+        tabQbo.classList.add("active");
+        tabXero.classList.remove("active");
+        renderJournal();
+      });
+      tabXero.addEventListener("click", function () {
+        activeFormat = "xero";
+        tabXero.classList.add("active");
+        tabQbo.classList.remove("active");
+        renderJournal();
+      });
+
+      document.getElementById("btnDownloadAudit").addEventListener("click", function () {
+        if (!lastRun) return;
+        downloadFile("vidchemy_payout_audit_report.csv", VR.toAuditReportCsv(lastRun.results));
+      });
+      document.getElementById("btnDownloadJournal").addEventListener("click", function () {
+        if (!lastRun) return;
+        if (activeFormat === "qbo") {
+          downloadFile("vidchemy_qbo_journal_draft.csv", VR.toQBOCsv(lastRun.journal));
+        } else {
+          downloadFile("vidchemy_xero_manual_journal.csv", VR.toXeroCsv(lastRun.journal));
+        }
+      });
+
+      // Auto-load multi-channel demo on first visit so visitors immediately see value
+      payoutText.value = VR.DEMOS.multichannel.payouts;
+      bankText.value = VR.DEMOS.multichannel.bank;
+      runReconcile();
+    })();
+  </script>
+</body>
+</html>
