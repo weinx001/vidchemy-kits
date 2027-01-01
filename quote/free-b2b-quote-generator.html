@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free B2B Quote Generator — Browser-Local Quote &amp; SOW Builder | Vidchemy Quote</title>
+  <meta name="description" content="Free browser-local B2B quote generator with exact integer-cent math, gross margin floor alerts, rush surcharges, discount and tax handling, plus instant Markdown SOW and print/PDF export. No sign-up, no uploads." />
+  <link rel="canonical" href="https://kits.vidchemy.com/quote/free-b2b-quote-generator.html" />
+  <meta property="og:title" content="Free B2B Quote Generator — Margin-Safe Quotes in Your Browser" />
+  <meta property="og:description" content="Build exact client quotes with margin-floor alerts and export Markdown SOWs. Runs 100% in your browser — zero sign-up, zero cloud storage." />
+  <meta property="og:url" content="https://kits.vidchemy.com/quote/free-b2b-quote-generator.html" />
+  <meta property="og:type" content="website" />
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --surface-2:#162033; --border:rgba(148,163,184,0.2); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --accent-2:#22d3ee; --amber:#f59e0b; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif; background:radial-gradient(circle at top center,#111c33 0%,var(--bg) 55%); color:var(--text); line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .container { max-width:880px; margin:0 auto; padding:36px 22px 72px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:26px; font-size:0.88rem; }
+    .brand { font-weight:800; display:flex; align-items:center; gap:9px; }
+    .brand-dot { width:10px; height:10px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent-2)); }
+    .topbar nav { display:flex; gap:16px; color:var(--muted); }
+    .topbar nav a:hover { color:var(--text); }
+    .back { color:#67e8f9; font-size:0.88rem; display:inline-block; margin-bottom:16px; }
+    h1 { font-size:clamp(1.85rem,4vw,2.6rem); line-height:1.16; letter-spacing:-0.02em; margin-bottom:14px; }
+    h2 { font-size:1.3rem; margin:34px 0 12px; }
+    h3 { font-size:1.02rem; margin:18px 0 6px; }
+    p { color:var(--muted); margin-bottom:16px; }
+    p strong, li strong { color:#e2e8f0; }
+    .cta { display:inline-block; padding:14px 22px; border-radius:10px; background:linear-gradient(135deg,var(--accent),#0ea5e9); color:#04111a; font-weight:700; margin:6px 0 8px; }
+    .cta.secondary { background:var(--surface-2); color:var(--text); border:1px solid var(--border); font-weight:600; margin-left:8px; }
+    .badge-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+    .badge { padding:5px 11px; border-radius:999px; font-size:0.78rem; font-weight:600; background:rgba(34,211,238,0.12); border:1px solid rgba(34,211,238,0.35); color:#67e8f9; }
+    table { width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--border); border-radius:12px; overflow:hidden; margin:16px 0 26px; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; font-size:0.9rem; vertical-align:top; }
+    th { background:#10192e; color:#cbd5e1; }
+    td { color:var(--muted); }
+    td strong { color:var(--text); }
+    ul { margin:0 0 18px 20px; color:var(--muted); }
+    li { margin-bottom:7px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; margin:18px 0; }
+    .card h3 { margin-top:0; }
+    .faq-q { color:var(--text); font-weight:700; margin-top:16px; }
+    .banner { margin-top:30px; padding:20px 22px; border-radius:14px; background:linear-gradient(135deg,rgba(16,185,129,0.12),rgba(14,165,233,0.12)); border:1px solid rgba(16,185,129,0.38); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    footer { border-top:1px solid var(--border); padding:26px 0 6px; margin-top:40px; color:var(--muted); font-size:0.84rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    footer a { color:#67e8f9; text-decoration:underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="brand" href="../"><span class="brand-dot"></span> Vidchemy Kits</a>
+      <nav>
+        <a href="../reconcile/">Payout Reconciler</a>
+        <a href="./">Quote Tool</a>
+        <a href="../#products">Pro Kits</a>
+      </nav>
+    </div>
+
+    <a class="back" href="./">← Open the Free Quote &amp; SOW Builder</a>
+    <div class="badge-row">
+      <span class="badge">100% Browser-Local</span>
+      <span class="badge">Integer-Cent Arithmetic</span>
+      <span class="badge">Margin-Floor Alerts</span>
+      <span class="badge">Markdown SOW Export</span>
+    </div>
+    <h1>Free B2B Quote Generator with a Built-In Margin Guard</h1>
+    <p>
+      Stop letting spreadsheets break and chatbots guess at pricing. Vidchemy Quote is a free browser-local
+      B2B quote generator for freelancers, agencies, and small B2B suppliers: enter deliverables, costs,
+      rush surcharge, discount, and tax — get an exact quote with gross-margin floor alerts and a
+      client-ready Markdown SOW or printable PDF.
+    </p>
+    <a class="cta" href="./">Open Free B2B Quote Generator →</a>
+    <a class="cta secondary" href="../#products">See All Pro Kits</a>
+
+    <h2>Why a dedicated quote generator beats Excel and ChatGPT</h2>
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>Excel Template</th><th>Generic AI Chat</th><th>Vidchemy Quote</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pricing math accuracy</td>
+          <td>Breaks when formulas are overwritten</td>
+          <td>Can miscompute totals and margin</td>
+          <td><strong>Exact integer-cent arithmetic</strong></td>
+        </tr>
+        <tr>
+          <td>Margin floor protection</td>
+          <td>Manual conditional formatting</td>
+          <td>Usually not checked</td>
+          <td><strong>Automatic red-flag when below floor</strong></td>
+        </tr>
+        <tr>
+          <td>Data privacy</td>
+          <td>Local file, easy to leak by email</td>
+          <td>Pasted into a cloud model</td>
+          <td><strong>Runs entirely in your browser, zero uploads</strong></td>
+        </tr>
+        <tr>
+          <td>Client-ready output</td>
+          <td>Formatting drifts per editor</td>
+          <td>Needs manual cleanup</td>
+          <td><strong>Markdown SOW + print/PDF in one click</strong></td>
+        </tr>
+        <tr>
+          <td>Cost</td>
+          <td>Free but error-prone</td>
+          <td>Subscription tiers</td>
+          <td><strong>Free browser tool</strong> / optional $49 Pro Kit</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>What the free quote generator does</h2>
+    <ul>
+      <li><strong>Line-item quoting:</strong> SKU, deliverable description, quantity, unit price, unit cost, and extraction-confidence per line.</li>
+      <li><strong>Rush, discount, and tax:</strong> percentage-based rush surcharge, capped discount, and tax handled in a deterministic order.</li>
+      <li><strong>Gross margin floor:</strong> set your minimum acceptable margin; the tool flags any quote that falls below it for human review.</li>
+      <li><strong>Low-confidence flags:</strong> mark line items extracted from supplier PDFs or RFQs with a confidence score under 0.6 and get an automatic review warning.</li>
+      <li><strong>One-click export:</strong> copy a clean Markdown Statement of Work or print / save as PDF for the client.</li>
+      <li><strong>Ready presets:</strong> Agency Automation, Auto Wrap &amp; Detailing, and a Low-Margin Alert demo to see the guardrail in action.</li>
+      <li><strong>Zero sign-up, zero install:</strong> no account, no cookies required, no financial data sent to any server.</li>
+    </ul>
+
+    <div class="card">
+      <h3>How to build a margin-safe quote in 4 steps</h3>
+      <ul>
+        <li><strong>1. Set the header:</strong> quote number, client name, project scope, rush %, discount %, tax %, and your minimum margin floor.</li>
+        <li><strong>2. Add line items:</strong> enter quantity, unit price, and true unit cost (materials, labor, subcontractors, freight).</li>
+        <li><strong>3. Check the approval gate:</strong> the panel turns red if gross margin drops below your floor or any line has low confidence.</li>
+        <li><strong>4. Export and send:</strong> download the Markdown SOW or print to PDF, then paste it into your proposal or email.</li>
+      </ul>
+    </div>
+
+    <h2>Who it is for</h2>
+    <ul>
+      <li><strong>Freelancers and studios:</strong> quote fixed-scope projects without accidentally pricing below cost.</li>
+      <li><strong>B2B suppliers and distributors:</strong> turn supplier RFQ line items into a margin-checked client quote.</li>
+      <li><strong>Auto wrap and detailing shops:</strong> itemize film, labor, and material cost with rush-job surcharges.</li>
+      <li><strong>Automation consultants:</strong> validate numbers before feeding them into an n8n or Slack intake workflow.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <div class="card">
+      <div class="faq-q">Is the B2B quote generator really free?</div>
+      <p>Yes. The full browser-local quote builder is free to use with no sign-up. The optional P03 Pro Kit ($49 one-time) adds a pure-Python Decimal engine, an importable 12-node n8n workflow blueprint, and regression tests for teams that want automated email-to-quote pipelines.</p>
+
+      <div class="faq-q">Where is my pricing data stored?</div>
+      <p>Nowhere. All calculations happen in your browser's memory. Nothing is uploaded, and there is no account or server-side storage.</p>
+
+      <div class="faq-q">How does the margin floor alert work?</div>
+      <p>You set a minimum gross margin percentage. The tool computes gross profit and gross margin for the full quote; if the result falls below your floor, the approval gate turns red and lists the reason so you can revise pricing or confirm an exception before sending.</p>
+
+      <div class="faq-q">Does it handle discounts, rush fees, and tax?</div>
+      <p>Yes. Rush surcharge is applied to the item subtotal, then discount is applied to the pre-discount total, then tax is applied to the net amount. Each step is shown separately in the summary panel.</p>
+
+      <div class="faq-q">Can I export a quote as a contract-style SOW?</div>
+      <p>Yes. Click “Export Markdown SOW” to copy a structured quote document, or use “Print / Save PDF” to produce a client-ready PDF from your browser's print dialog.</p>
+
+      <div class="faq-q">Does it replace accounting or ERP software?</div>
+      <p>No. It is a pre-sales quoting and margin-checking tool. Once a quote is accepted, record the invoice and revenue in your accounting or ERP system as usual.</p>
+    </div>
+
+    <div class="banner">
+      <div>
+        <h3 style="margin-top:0;">Want automated email-to-quote with n8n + Gmail + Slack?</h3>
+        <p style="margin-bottom:0;max-width:560px;">Get the P03 B2B RFQ &amp; Proposal Quote Estimator Pro Kit — pure-Python Decimal engine, importable n8n workflow blueprint, and 8 regression tests.</p>
+      </div>
+      <a class="cta" href="https://www.creem.io/product/prod_7479o2oIEhjisMMxmEqzci" target="_blank" rel="noopener">Get P03 Pro Kit — $49 →</a>
+    </div>
+
+    <p style="margin-top:22px;font-size:0.86rem;">
+      Also reconciling marketplace payouts?
+      <a href="../reconcile/free-a2x-alternative.html" style="color:#67e8f9;text-decoration:underline;">See the free A2X alternative for Shopify, Etsy &amp; Stripe</a>.
+    </p>
+
+    <footer>
+      <div>© 2026–2027 Vidchemy Kits (kits.vidchemy.com) · 100% Client-Side Processing</div>
+      <div>Support: <a href="mailto:support@vidchemy.com">support@vidchemy.com</a></div>
+    </footer>
+  </main>
+</body>
+</html>
